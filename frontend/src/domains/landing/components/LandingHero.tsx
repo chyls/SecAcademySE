@@ -53,7 +53,7 @@ export function LandingHero() {
             variant='outline'
             size='lg'
             className='font-heading tracking-wide uppercase'
-            onClick={() => navigate('/dashboard/courses/introduction')}
+            onClick={() => navigate('/dashboard/courses')}
           >
             VIEW MODULES
           </Button>

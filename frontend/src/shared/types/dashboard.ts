@@ -1,7 +1,7 @@
 export interface UserStats {
   xp: number;
+  level: number;
   streak: number;
-  lives: number;
   rank: number;
 }
 

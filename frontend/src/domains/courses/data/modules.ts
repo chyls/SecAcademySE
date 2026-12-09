@@ -21,6 +21,7 @@ export const courseModules: CourseModule[] = [
     title: 'Database Attack Surface',
     subtitle: 'Module 02',
     objective: 'Learn SQLi payload patterns and harden query layers with parameterized statements.',
+    available: true,
     nodes: [
       { id: '1', title: 'UNION Attacks', status: 'completed' },
       { id: '2', title: 'Blind SQLi', status: 'active' },
@@ -86,6 +87,9 @@ export const courseModules: CourseModule[] = [
     ],
   },
 ];
+
+// The module the "Courses" links open: the first one that is actually working.
+export const defaultCourseModule: CourseModule = courseModules.find((module) => module.available) ?? courseModules[0];
 
 export function findCourseModule(slug: string): CourseModule | undefined {
   return courseModules.find((module) => module.slug === slug);

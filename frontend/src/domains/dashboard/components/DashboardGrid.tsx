@@ -5,7 +5,7 @@ import { Progress } from '@/components/ui/progress';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { getCourseProgressApi, getLeaderboardApi, getMyStatsApi } from '@/infrastructure/api/statsApi';
-import { courseModules } from '@/domains/courses/data/modules';
+import { courseModules, defaultCourseModule } from '@/domains/courses/data/modules';
 import { formatXp } from '@/shared/utils/numbers';
 import { getLevelProgress } from '@/shared/utils/levels';
 import { useEffect, useMemo, useState } from 'react';
@@ -47,8 +47,9 @@ export function DashboardGrid() {
 
   const topUsers = useMemo(() => leaderboard.slice(0, 3), [leaderboard]);
   const levelProgress = useMemo(() => getLevelProgress(stats?.xp ?? 0), [stats?.xp]);
+  // Only modules with real backend content can be resumed.
   const trackedModuleSlugs = courseModules
-    .filter((module) => module.slug !== 'javascript-mvp')
+    .filter((module) => module.available)
     .map((module) => module.slug);
 
   const resumeTarget = (() => {
@@ -71,7 +72,7 @@ export function DashboardGrid() {
     }
 
     return {
-      moduleSlug: trackedModuleSlugs[trackedModuleSlugs.length - 1] ?? 'introduction',
+      moduleSlug: trackedModuleSlugs[trackedModuleSlugs.length - 1] ?? defaultCourseModule.slug,
       chapter: 'completed',
     };
   })();
@@ -107,13 +108,15 @@ export function DashboardGrid() {
               RESUME MISSION ▷
             </Link>
             <Button variant='outline' className='font-heading uppercase tracking-wide' onClick={() => {
-              window.location.href = '/dashboard/courses/introduction';
+              window.location.href = `/dashboard/courses/${defaultCourseModule.slug}`;
             }}>
               VIEW MODULES
             </Button>
           </div>
           <p className='mt-3 text-xs uppercase tracking-[0.16em] text-muted'>
-            Continue at {resumeTarget.moduleSlug.replace('-', ' ')} / Chapter {resumeTarget.chapter}
+            {resumeTarget.chapter === 'completed'
+              ? `${courseModules.find((module) => module.slug === resumeTarget.moduleSlug)?.name ?? 'Module'} completed`
+              : `Continue at ${courseModules.find((module) => module.slug === resumeTarget.moduleSlug)?.name ?? resumeTarget.moduleSlug}`}
           </p>
         </CardContent>
       </Card>
@@ -123,7 +126,7 @@ export function DashboardGrid() {
           <CardContent className='flex items-center justify-between p-6'>
             <div>
               <p className='text-xs uppercase tracking-[0.16em] text-muted'>Current Streak</p>
-              <p className='mt-2 text-4xl font-bold text-accent-orange'>{stats?.streak ?? 0} Days</p>
+              <p className='mt-2 text-4xl font-bold text-accent-orange'>{stats?.streak ?? 0} {(stats?.streak ?? 0) === 1 ? 'Day' : 'Days'}</p>
             </div>
             <span className='text-4xl text-accent-orange'>🔥</span>
           </CardContent>

@@ -13,6 +13,8 @@ export interface CourseModule {
   subtitle: string;
   objective: string;
   nodes: CourseModuleNode[];
+  // true = lessons, challenges and progress come from the backend (/api/modules/:slug)
+  available?: boolean;
 }
 
 export interface LessonPlanItem {

@@ -1,6 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { CoursesIntroductionPage } from '@/domains/courses/pages/CoursesIntroductionPage'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { CoursesModulePage } from '@/domains/courses/pages/CoursesModulePage'
+import { defaultCourseModule } from '@/domains/courses/data/modules'
 import { AIAssistantPage } from '@/domains/dashboard/pages/AIAssistantPage'
 import { DashboardHomePage } from '@/domains/dashboard/pages/DashboardHomePage'
 import { LeaderboardPage } from '@/domains/dashboard/pages/LeaderboardPage'
@@ -17,8 +17,8 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardHomePage />} />
           <Route
-            path="/dashboard/courses/introduction"
-            element={<CoursesIntroductionPage />}
+            path="/dashboard/courses"
+            element={<Navigate to={`/dashboard/courses/${defaultCourseModule.slug}`} replace />}
           />
           <Route path="/dashboard/courses/:slug" element={<CoursesModulePage />} />
           <Route path="/dashboard/leaderboard" element={<LeaderboardPage />} />

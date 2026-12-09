@@ -37,6 +37,25 @@ Press Ctrl+C once to stop both.
 
 Run only one side with `npm run dev:backend` or `npm run dev:frontend`.
 
+## Courses and the Code-Fixer
+
+Only **SQL Injection** is a working module right now (3 lessons + 2 Code-Fixer challenges).
+The other modules show "Coming soon" until they get real content.
+
+- Module content lives in `backend/content/modules/` (lessons, starter code, checks, answers).
+  To add a module, copy `sqlInjection.js`, register it in `content/modules/index.js`,
+  and set `available: true` for it in `frontend/src/domains/courses/data/modules.ts`.
+- "Submit Fix" sends the code to the backend, which runs it in a separate Node process
+  (`backend/services/codeRunner/`) against a real SQLite database (sql.js) and fires the
+  attacks listed in the challenge's `tests`. Every check must pass.
+- If a fix fails, the user can **try again** or **reveal the answer**. Revealing unlocks the
+  next step but gives no XP for that challenge. XP is only ever awarded once per step.
+- There is no heart/lives system.
+
+The code runner is isolated enough for local use and class demos (separate process, no access
+to `.env` secrets, time and memory limits). Before putting the site on the public internet, run
+it inside a container with no network access, as described in the report's architecture section.
+
 ## Demo data for the leaderboard
 
 ```bash
