@@ -7,11 +7,9 @@ import type { ModuleProgress } from '@/shared/types/modules';
 interface CoursesSidebarProps {
   module: CourseModule;
   progress: ModuleProgress | null;
-  onOpenSettings: () => void;
-  onOpenSupport: () => void;
 }
 
-export function CoursesSidebar({ module, progress, onOpenSettings, onOpenSupport }: CoursesSidebarProps) {
+export function CoursesSidebar({ module, progress }: CoursesSidebarProps) {
   const percent = progress ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
@@ -49,11 +47,6 @@ export function CoursesSidebar({ module, progress, onOpenSettings, onOpenSupport
           </NavLink>
         ))}
       </nav>
-
-      <div className='mt-8 space-y-2 text-sm text-muted'>
-        <button className='block text-left hover:text-accent-cyan' type='button' onClick={onOpenSettings}>⚙ Settings</button>
-        <button className='block text-left hover:text-accent-cyan' type='button' onClick={onOpenSupport}>❔ Support</button>
-      </div>
 
       <Link to='/dashboard' className='mt-8 block text-xs text-accent-cyan'>
         ← Back to Dashboard

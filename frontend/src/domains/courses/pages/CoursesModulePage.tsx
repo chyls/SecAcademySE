@@ -5,8 +5,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DashboardTopBar } from '@/domains/dashboard/components/DashboardTopBar';
 import { InteractiveModule } from '@/domains/courses/components/InteractiveModule';
 import { CoursesSidebar } from '@/domains/courses/components/CoursesSidebar';
-import { SettingsModal } from '@/domains/courses/components/SettingsModal';
-import { SupportModal } from '@/domains/courses/components/SupportModal';
 import { defaultCourseModule, findCourseModule } from '@/domains/courses/data/modules';
 import type { ModuleProgress } from '@/shared/types/modules';
 
@@ -15,8 +13,6 @@ import type { ModuleProgress } from '@/shared/types/modules';
 // the codebase but not shown, because they call backend routes that don't exist.
 export function CoursesModulePage() {
   const { slug } = useParams();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isSupportOpen, setIsSupportOpen] = useState(false);
   const [progress, setProgress] = useState<ModuleProgress | null>(null);
 
   const module = useMemo(() => (slug ? findCourseModule(slug) ?? defaultCourseModule : defaultCourseModule), [slug]);
@@ -29,8 +25,6 @@ export function CoursesModulePage() {
         <CoursesSidebar
           module={module}
           progress={module.available ? progress : null}
-          onOpenSettings={() => setIsSettingsOpen(true)}
-          onOpenSupport={() => setIsSupportOpen(true)}
         />
         {module.available ? (
           <InteractiveModule key={module.slug} slug={module.slug} onProgressChange={handleProgress} />
@@ -53,9 +47,6 @@ export function CoursesModulePage() {
           </section>
         )}
       </div>
-
-      <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
-      <SupportModal isOpen={isSupportOpen} onClose={() => setIsSupportOpen(false)} />
     </main>
   );
 }

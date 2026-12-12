@@ -59,34 +59,6 @@ export const courseModules: CourseModule[] = [
       { id: '5', title: 'BOSS FIGHT', status: 'boss' },
     ],
   },
-  {
-    slug: 'final-mission',
-    name: 'Final Mission',
-    title: 'Red-Team vs Blue-Team Simulation',
-    subtitle: 'Module 05',
-    objective: 'Apply all learned skills in a full kill-chain simulation and defense operation.',
-    nodes: [
-      { id: '1', title: 'Recon', status: 'completed' },
-      { id: '2', title: 'Initial Access', status: 'active' },
-      { id: '3', title: 'Privilege Escalation', status: 'locked' },
-      { id: '4', title: 'Containment', status: 'locked' },
-      { id: '5', title: 'BOSS FIGHT', status: 'boss' },
-    ],
-  },
-  {
-    slug: 'javascript-mvp',
-    name: 'JavaScript MVP Lab',
-    title: 'JavaScript Secure Coding Template',
-    subtitle: 'Module 06',
-    objective: 'Use Learn Mode and Practice Mode to build secure JavaScript habits with a runnable compiler and AI fixer.',
-    nodes: [
-      { id: '1', title: 'Learn: Validation', status: 'completed' },
-      { id: '2', title: 'Practice: Code Runner', status: 'active' },
-      { id: '3', title: 'Practice: AI Code Fixer', status: 'locked' },
-      { id: '4', title: 'Test Cases', status: 'locked' },
-      { id: '5', title: 'MVP CHECKPOINT', status: 'boss' },
-    ],
-  },
 ];
 
 // The module the "Courses" links open: the first one that is actually working.

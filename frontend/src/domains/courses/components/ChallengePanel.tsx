@@ -21,6 +21,8 @@ interface ChallengePanelProps {
   onCodeChange: (code: string) => void;
   onSubmit: () => void;
   onNext: () => void;
+  showAnswer: boolean;
+  onShowAnswer: () => void;
 }
 
 export function ChallengePanel({
@@ -32,6 +34,8 @@ export function ChallengePanel({
   onCodeChange,
   onSubmit,
   onNext,
+  showAnswer,
+  onShowAnswer,
 }: ChallengePanelProps) {
   const [showHint, setShowHint] = useState(false);
   const isRevealed = step.status === 'revealed';
@@ -142,6 +146,7 @@ export function ChallengePanel({
       </Card>
 
       {step.solution && (isRevealed || isSolved) ? (
+        showAnswer ? (
         <div id={`answer-${step.id}`}>
           <Card className={isRevealed ? 'border-accent-cyan/40 bg-[#0f1a24]' : 'border-white/10 bg-surface'}>
             <CardHeader>
@@ -165,6 +170,18 @@ export function ChallengePanel({
             </CardContent>
           </Card>
         </div>
+        ) : (
+          <Card className='border-white/10 bg-surface'>
+            <CardContent className='flex flex-wrap items-center justify-between gap-3 p-5'>
+              <p className='text-sm text-muted'>
+                {isRevealed ? 'The answer is hidden. Show it only if you want to see it.' : 'Want to compare with the model answer?'}
+              </p>
+              <Button type='button' variant='outline' onClick={onShowAnswer}>
+                {isRevealed ? 'Show the answer' : 'Show model answer'}
+              </Button>
+            </CardContent>
+          </Card>
+        )
       ) : null}
     </div>
   );

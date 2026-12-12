@@ -48,6 +48,7 @@ export function InteractiveModule({ slug, onProgressChange }: InteractiveModuleP
   const [busy, setBusy] = useState<'lesson' | 'submit' | 'reveal' | null>(null);
   const [actionError, setActionError] = useState('');
   const [failedPrompt, setFailedPrompt] = useState<ChallengeOutcome | null>(null);
+  const [answerOpenByStep, setAnswerOpenByStep] = useState<Record<string, boolean>>({});
 
   const closeFailedPrompt = useCallback(() => setFailedPrompt(null), []);
 
@@ -142,11 +143,17 @@ export function InteractiveModule({ slug, onProgressChange }: InteractiveModuleP
     }
   }
 
+  // Opening an answer only ever happens from a click. Scrolls to it once it's rendered.
+  function openAnswer(stepId: string) {
+    setAnswerOpenByStep((open) => ({ ...open, [stepId]: true }));
+    setTimeout(() => document.getElementById(`answer-${stepId}`)?.scrollIntoView({ behavior: 'smooth' }), 50);
+  }
+
   async function revealAnswer() {
     if (!token || !step || step.type !== 'challenge') return;
     if (step.status === 'revealed' || step.status === 'solved') {
       setFailedPrompt(null);
-      document.getElementById(`answer-${step.id}`)?.scrollIntoView({ behavior: 'smooth' });
+      openAnswer(step.id);
       return;
     }
     setBusy('reveal');
@@ -156,9 +163,7 @@ export function InteractiveModule({ slug, onProgressChange }: InteractiveModuleP
       applyModule(result.module);
       notifyStatsChanged();
       setFailedPrompt(null);
-      requestAnimationFrame(() =>
-        document.getElementById(`answer-${step.id}`)?.scrollIntoView({ behavior: 'smooth' })
-      );
+      openAnswer(step.id);
     } catch (error) {
       setFailedPrompt(null);
       setActionError(error instanceof Error ? error.message : 'Could not reveal the answer');
@@ -295,6 +300,8 @@ export function InteractiveModule({ slug, onProgressChange }: InteractiveModuleP
             onCodeChange={(code) => setCodeByStep((codes) => ({ ...codes, [step.id]: code }))}
             onSubmit={() => void submitFix()}
             onNext={goNext}
+            showAnswer={Boolean(answerOpenByStep[step.id])}
+            onShowAnswer={() => openAnswer(step.id)}
           />
         )}
       </div>
