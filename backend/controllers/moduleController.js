@@ -109,7 +109,12 @@ const submitChallenge = async (req, res) => {
     if (!loaded) return undefined;
     const { module, step, user } = loaded;
 
-    const run = await runSubmission({ code, functionName: step.functionName, tests: step.tests });
+    const run = await runSubmission({
+      code,
+      functionName: step.functionName,
+      tests: step.tests,
+      needsDb: step.needsDb !== false,
+    });
     const results = run.ok ? run.results : [];
     const passed = run.ok && results.length > 0 && results.every((result) => result.passed);
 

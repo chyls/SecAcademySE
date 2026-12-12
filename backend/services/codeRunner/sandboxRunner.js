@@ -85,8 +85,47 @@ function describe(value) {
   }
 }
 
+// Entities a browser turns back into plain characters. Ampersand goes last so
+// "&amp;lt;" becomes "&lt;" (shown as text) and not "<".
+function decodeEntities(text) {
+  return text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+// A raw "<" starts a tag in the browser, so escaped output ("&lt;") is safe.
+// In an attribute, a raw double quote or angle bracket can break out of the value.
+const UNSAFE_PATTERN = {
+  text: /</,
+  attribute: /["<>]/,
+};
+
+function htmlCheck(expect, returned) {
+  if (typeof returned !== "string") {
+    return { passed: false, message: `Expected text but got ${describe(returned)}` };
+  }
+  if ("safe" in expect) {
+    const pattern = UNSAFE_PATTERN[expect.safe];
+    return pattern.test(returned)
+      ? { passed: false, message: `Still contains active HTML: ${describe(returned)}` }
+      : { passed: true, message: "No active HTML in the output" };
+  }
+  // expect.text: the text a visitor would see must still include the normal words.
+  const shown = decodeEntities(returned);
+  return shown.includes(expect.text)
+    ? { passed: true, message: `Shows "${expect.text}"` }
+    : { passed: false, message: `Expected the page to show "${expect.text}" but it shows ${describe(shown)}` };
+}
+
 function check(test, returned, db) {
   const { expect } = test;
+
+  if ("safe" in expect || "text" in expect) {
+    return htmlCheck(expect, returned);
+  }
 
   if ("value" in expect) {
     const actual = Boolean(returned);
@@ -118,7 +157,8 @@ function check(test, returned, db) {
 }
 
 async function main() {
-  const { code, functionName, tests } = JSON.parse(await readStdin());
+  const { code, functionName, tests, needsDb = true } = JSON.parse(await readStdin());
+  const callExpression = needsDb ? `${functionName}(__db, ...__args)` : `${functionName}(...__args)`;
   const SQL = await initSqlJs();
 
   // Compile once to catch syntax errors and a missing function up front.
@@ -148,7 +188,7 @@ async function main() {
     });
     try {
       vm.runInContext(code, context, { timeout: CALL_TIMEOUT_MS, filename: "your-code.js" });
-      const returned = vm.runInContext(`${functionName}(__db, ...__args)`, context, {
+      const returned = vm.runInContext(callExpression, context, {
         timeout: CALL_TIMEOUT_MS,
         filename: "your-code.js",
       });

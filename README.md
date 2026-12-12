@@ -39,15 +39,16 @@ Run only one side with `npm run dev:backend` or `npm run dev:frontend`.
 
 ## Courses and the Code-Fixer
 
-Only **SQL Injection** is a working module right now (3 lessons + 2 Code-Fixer challenges).
-The other modules show "Coming soon" until they get real content.
+Two modules are working, each with 3 lessons and 2 Code-Fixer challenges:
+**SQL Injection** and **XSS Attacks**. The others show "Coming soon" until they get real content.
 
 - Module content lives in `backend/content/modules/` (lessons, starter code, checks, answers).
   To add a module, copy `sqlInjection.js`, register it in `content/modules/index.js`,
   and set `available: true` for it in `frontend/src/domains/courses/data/modules.ts`.
 - "Submit Fix" sends the code to the backend, which runs it in a separate Node process
-  (`backend/services/codeRunner/`) against a real SQLite database (sql.js) and fires the
-  attacks listed in the challenge's `tests`. Every check must pass.
+  (`backend/services/codeRunner/`). SQL challenges run against a real SQLite database (sql.js) and
+  fire the attacks listed in `tests`. XSS challenges (`needsDb: false`) check the returned HTML:
+  no raw `<` for text, and no raw `"`, `<` or `>` for attributes. Every check must pass.
 - If a fix fails, the user can **try again** or **reveal the answer**. Revealing unlocks the
   next step but gives no XP for that challenge. XP is only ever awarded once per step.
 - There is no heart/lives system.

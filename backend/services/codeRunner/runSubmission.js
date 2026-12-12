@@ -17,7 +17,7 @@ const BACKEND_DIR = path.join(__dirname, "..", "..");
 const TIME_LIMIT_MS = 8000;
 const MAX_OUTPUT_BYTES = 200_000;
 
-function runSubmission({ code, functionName, tests }) {
+function runSubmission({ code, functionName, tests, needsDb = true }) {
   return new Promise((resolve) => {
     const env = {};
     // Windows needs SystemRoot for Node to start; nothing else is passed through.
@@ -68,7 +68,7 @@ function runSubmission({ code, functionName, tests }) {
     });
 
     child.stdin.on("error", () => {}); // runner may exit before reading everything
-    child.stdin.end(JSON.stringify({ code, functionName, tests }));
+    child.stdin.end(JSON.stringify({ code, functionName, tests, needsDb }));
   });
 }
 

@@ -36,6 +36,7 @@ export const courseModules: CourseModule[] = [
     title: 'Client-Side Exploits',
     subtitle: 'Module 03',
     objective: 'Eliminate reflected, stored, and DOM XSS by combining sanitization and CSP strategies.',
+    available: true,
     nodes: [
       { id: '1', title: 'Reflected XSS', status: 'completed' },
       { id: '2', title: 'Stored XSS', status: 'active' },
