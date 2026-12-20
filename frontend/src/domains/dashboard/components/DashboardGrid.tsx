@@ -183,15 +183,6 @@ export function DashboardGrid() {
         </div>
       </Card>
 
-      <Link
-        to='/dashboard/ai-assistant'
-        className='fixed right-8 bottom-8 flex items-center gap-2 rounded-full border border-accent-cyan/40 bg-[#0f1a24] px-4 py-3 text-sm font-semibold text-accent-cyan shadow-[0_0_30px_rgba(0,227,253,0.35)] transition hover:-translate-y-0.5 hover:bg-[#122333]'
-      >
-        <span className='text-lg' aria-hidden>
-          🤖
-        </span>
-        <span>AI Assistant</span>
-      </Link>
     </section>
   );
 }

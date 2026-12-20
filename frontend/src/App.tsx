@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { CoursesModulePage } from '@/domains/courses/pages/CoursesModulePage'
 import { defaultCourseModule } from '@/domains/courses/data/modules'
-import { AIAssistantPage } from '@/domains/dashboard/pages/AIAssistantPage'
 import { DashboardHomePage } from '@/domains/dashboard/pages/DashboardHomePage'
 import { LeaderboardPage } from '@/domains/dashboard/pages/LeaderboardPage'
 import { LandingPage } from '@/domains/landing/pages/LandingPage'
@@ -22,7 +21,6 @@ function App() {
           />
           <Route path="/dashboard/courses/:slug" element={<CoursesModulePage />} />
           <Route path="/dashboard/leaderboard" element={<LeaderboardPage />} />
-          <Route path="/dashboard/ai-assistant" element={<AIAssistantPage />} />
           <Route path="/dashboard/profile" element={<ProfilePage />} />
         </Route>
       </Routes>

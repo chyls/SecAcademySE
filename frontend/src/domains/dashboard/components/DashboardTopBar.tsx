@@ -54,9 +54,6 @@ export function DashboardTopBar() {
             <NavLink to='/dashboard/leaderboard' className={linkClasses}>
               Leaderboard
             </NavLink>
-            <NavLink to='/dashboard/ai-assistant' className={linkClasses}>
-              AI Assistant
-            </NavLink>
           </nav>
         </div>
 

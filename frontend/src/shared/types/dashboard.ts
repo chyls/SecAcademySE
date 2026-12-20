@@ -26,8 +26,3 @@ export interface CourseProgressItem {
 export interface CourseProgressResponse {
   items: CourseProgressItem[];
 }
-
-export interface AiChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-}

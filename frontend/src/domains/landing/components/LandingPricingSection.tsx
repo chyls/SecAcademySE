@@ -41,7 +41,7 @@ const plans: PricingPlan[] = [
     price: 'Rp 100.000',
     priceIdr: 100000,
     description: 'Full red-team/blue-team platform access.',
-    features: ['All Starter features', 'Buffer Overflow & Final Mission', 'Unlimited AI assistant', 'Priority support'],
+    features: ['All Starter features', 'Buffer Overflow & Final Mission', 'Priority support'],
   },
 ] as const;
 

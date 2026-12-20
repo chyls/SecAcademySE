@@ -12,7 +12,6 @@ const chapterRoutes = require("./routes/chapterRoutes")
 const leaderboardRoutes = require("./routes/leaderboardRoutes");
 const moduleRoutes = require("./routes/moduleRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
-const aiRoutes = require("./routes/aiRoutes");
 const { statsRouter, courseProgressRouter } = require("./routes/statsRoutes");
 
 for (const key of ["MONGO_URI", "JWT_SECRET"]) {
@@ -36,7 +35,6 @@ app.use("/api/chapters", chapterRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/modules", moduleRoutes);
 app.use("/api/payment", paymentRoutes);
-app.use("/api/ai", aiRoutes);
 app.use("/api/stats", statsRouter);
 app.use("/api/course-progress", courseProgressRouter);
 
